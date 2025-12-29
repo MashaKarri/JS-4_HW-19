@@ -1,0 +1,14 @@
+let e=async()=>{try{let e=await fetch("https://695192af70e1605a108a60fb.mockapi.io/students");return await e.json()}catch(e){console.warn("Помилка отримання студентів",e)}},t=async(e,t)=>{try{let a=await fetch(`https://695192af70e1605a108a60fb.mockapi.io/students/${e}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(t)});return await a.json()}catch(e){console.warn("Помилка оновлення студента",e)}},a=async e=>{let a=prompt("Введіть нове ім'я"),r=prompt("Введіть новий вік"),n=prompt("Введіть новий курс"),c=prompt("Введіть нові навички (через кому)"),l=prompt("Введіть новий email"),s=confirm("Чи записаний студент?"),u={};null!==a&&(u.name=a),null!==r&&(u.age=Number(r)),null!==n&&(u.course=n),null!==c&&(u.skills=c.split(",").map(e=>e.trim())),null!==l&&(u.email=l),u.isEnrolled=s;try{await t(e,u),await o()}catch(e){console.warn(e)}},r=async e=>{try{await fetch(`https://695192af70e1605a108a60fb.mockapi.io/students/${e}`,{method:"DELETE"})}catch(e){console.warn("Помилка видалення студента",e)}},n=async e=>{try{await r(e),await o()}catch(e){console.warn(e)}},o=async()=>{try{var t;let r;t=await e(),(r=document.querySelector("#students-table tbody")).innerHTML="",t.forEach(e=>{let t=document.createElement("tr");t.innerHTML=`
+            <td>${e.id}</td>
+            <td>${e.name}</td>
+            <td>${e.age}</td>
+            <td>${e.course}</td>
+            <td>${e.skills.join(", ")}</td>
+            <td>${e.email}</td>
+            <td>${e.isEnrolled?"Так":"Ні"}</td>
+            <td>
+                <button class="update-btn">\u{41E}\u{43D}\u{43E}\u{432}\u{438}\u{442}\u{438}</button>
+                <button class="delete-btn">\u{412}\u{438}\u{434}\u{430}\u{43B}\u{438}\u{442}\u{438}</button>
+            </td>
+        `,r.appendChild(t),t.querySelector(".update-btn").addEventListener("click",()=>a(e.id)),t.querySelector(".delete-btn").addEventListener("click",()=>n(e.id))})}catch(e){console.warn(e)}},c=async e=>{try{let t=await fetch("https://695192af70e1605a108a60fb.mockapi.io/students",{method:"POST",body:JSON.stringify(e),headers:{"Content-Type":"application/json; charset=UTF-8"}});return await t.json()}catch(e){console.warn("Помилка додавання студента",e)}},l=async(e,t)=>{try{await c(e),await o(),t.reset()}catch(e){console.warn(e)}},s=document.querySelector("#get-students-btn"),u=document.querySelector("#add-student-form"),d=document.querySelector("#name"),i=document.querySelector("#age"),m=document.querySelector("#course"),y=document.querySelector("#skills"),p=document.querySelector("#email"),h=document.querySelector("#isEnrolled");s.addEventListener("click",o),u.addEventListener("submit",async e=>{e.preventDefault();let t={name:d.value,age:Number(i.value),course:m.value,skills:y.value.split(",").map(e=>e.trim()),email:p.value,isEnrolled:h.checked};await l(t,u)});
+//# sourceMappingURL=JS-4_HW-19.c91af206.js.map
